@@ -223,6 +223,21 @@ td:last-child,th:last-child{text-align:right;white-space:nowrap;font-weight:600}
  </form>
  <div class="snt-expl" id="snt-expl" hidden></div>
 </div>
+<style>
+#ueben .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+#ueben .tools a{display:block;border:1px solid var(--line);border-radius:12px;padding:20px 22px;text-decoration:none;color:var(--ink);background:var(--bg)}
+#ueben .tools a:hover{border-color:var(--teal)}
+#ueben .tools h3{font-size:21px;margin-bottom:6px}
+#ueben .tools p{margin:0 0 10px;color:var(--mut);font-size:15.5px}
+#ueben .tools span{color:var(--teal);font-weight:600}
+@media(max-width:900px){#ueben .tools{grid-template-columns:minmax(0,1fr)}}
+</style>
+<h3 style="font-size:26px;margin-top:44px">Weitere Gratis-Werkzeuge</h3>
+<div class="tools" style="margin-top:16px">
+<a href="domain-check.html"><h3>Domain-Check</h3><p>Ist Ihre Firma vor gefälschten E-Mails geschützt? Prüft SPF, DKIM, DMARC und DNSSEC Ihrer Domain und erklärt, was zu tun ist.</p><span>Domain prüfen →</span></a>
+<a href="passwort-check.html"><h3>Passwort-Check</h3><p>Wie sicher ist ein Passwort? Mit geschätzter Knackzeit und konkreten Tipps, wie Sie es verbessern. Läuft nur in Ihrem Browser.</p><span>Passwort testen →</span></a>
+<a href="port-trainer.html"><h3>Port-Trainer</h3><p>Welcher Dienst läuft auf welchem Port? Die 26 wichtigsten Ports üben, ideal für CompTIA Network+ und Security+. Mit Übersichtstabelle.</p><span>Ports üben →</span></a>
+</div>
 </div></section>
 <script>
 (function(){
@@ -340,7 +355,10 @@ textarea{min-height:110px;resize:vertical}
 <div id="datenschutz"><h2>Datenschutzerklärung</h2>
 <p>Diese Erklärung richtet sich nach dem Schweizer Datenschutzgesetz (DSG). Verantwortlich ist Jürg Rüedi, Adresse siehe Impressum.</p>
 <h3>Welche Daten ich bearbeite</h3>
-<p>Diese Webseite setzt keine Cookies, verwendet keine Statistik- oder Werbedienste und lädt keine Inhalte von anderen Anbietern. Das Anmeldeformular speichert nichts und schickt nichts ab: Es öffnet nur Ihr E-Mail-Programm mit einem vorbereiteten Text. Erst wenn Sie diese E-Mail selbst absenden, erhalte ich Ihren Namen, Ihre E-Mail-Adresse und die Angaben, die Sie mir schreiben.</p>
+<p>Diese Webseite setzt keine Cookies, verwendet keine Statistik- oder Werbedienste und lädt keine Inhalte von anderen Anbietern. Eine Ausnahme ist der Domain-Check (siehe unten). Das Anmeldeformular speichert nichts und schickt nichts ab: Es öffnet nur Ihr E-Mail-Programm mit einem vorbereiteten Text. Erst wenn Sie diese E-Mail selbst absenden, erhalte ich Ihren Namen, Ihre E-Mail-Adresse und die Angaben, die Sie mir schreiben.</p>
+<h3>Gratis-Werkzeuge</h3>
+<p>Der Passwort-Check läuft nur in Ihrem Browser. Das eingegebene Passwort wird nicht übermittelt und nicht gespeichert.</p>
+<p>Beim Domain-Check fragt Ihr Browser die öffentlichen DNS-Einträge der eingegebenen Domain direkt beim DNS-Dienst von Cloudflare ab (Cloudflare, Inc., USA), falls dieser nicht erreichbar ist bei Google (Google LLC, USA). Diese Anbieter erhalten dabei Ihre IP-Adresse und die geprüfte Domain. Die Abfrage startet erst, wenn Sie auf «Jetzt prüfen» klicken. Ich selbst erhalte und speichere keine dieser Angaben.</p>
 <h3>Wozu</h3>
 <p>Ich verwende Ihre Angaben nur, um Ihre Anfrage zu beantworten, den Kurs zu organisieren und abzurechnen. Ich gebe sie nicht an Dritte weiter und verkaufe sie nicht.</p>
 <h3>Hosting und E-Mail</h3>
