@@ -338,8 +338,11 @@ label.f{grid-column:1/-1}
 input,select,textarea{border:1px solid var(--line);border-radius:7px;padding:11px 12px;background:var(--bg);color:var(--ink);min-height:44px}
 textarea{min-height:110px;resize:vertical}
 .out{grid-column:1/-1;background:var(--soft);border-radius:10px;padding:16px 18px;font-size:15px;display:none}
-.out pre{white-space:pre-wrap;font-family:inherit;margin:10px 0}
-.out button{background:transparent;border:1px solid var(--line);border-radius:6px;padding:8px 14px;min-height:44px;cursor:pointer;color:var(--ink)}
+.out p{margin:8px 0 0}
+.out .cp{margin-top:12px;background:#fff;color:#000;border:1px solid #C5CFD6;border-radius:8px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center}
+.out .cp b{color:#000}
+.out .cp pre{grid-column:1/-1;white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;margin:0;color:#000;background:#fff}
+.out button{background:#fff;border:1px solid #5B6875;border-radius:6px;padding:8px 14px;min-height:44px;cursor:pointer;color:#0D1826}
 @media(max-width:860px){#anmeldung .w,form{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="anmeldung"><div class="w">
@@ -356,7 +359,7 @@ textarea{min-height:110px;resize:vertical}
 <label class="f">Kurszeit (Schweizer Zeit)<select id="zeit" name="zeit"><option>Abends unter der Woche, 18.00–21.45 Uhr</option><option>Samstagmorgen, 8.30–12.15 Uhr</option><option>Beides möglich</option></select></label>
 <label class="f">Nachricht (freiwillig)<textarea id="msg" name="msg" placeholder="Fragen, Vorkenntnisse, Wunschtag …"></textarea></label>
 <div class="f" style="grid-column:1/-1"><button class="btn" type="submit">E-Mail vorbereiten</button> <span id="err" style="color:#C2410C;margin-left:10px"></span></div>
-<div class="out" id="out" role="status"><b>Ihr E-Mail-Programm sollte sich jetzt öffnen.</b> Falls nicht, kopieren Sie den Text und senden Sie ihn an <b>kurse@rueedi-it.ch</b>.<pre id="txt"></pre><button type="button" id="copy">Text kopieren</button></div>
+<div class="out" id="out" role="status"><b>Ihr E-Mail-Programm sollte sich jetzt öffnen.</b> <p><b>Kein E-Mail-Programm?</b> Öffnen Sie Ihre E-Mail im Browser (z. B. Gmail, GMX oder Bluewin), beginnen Sie eine neue Nachricht und fügen Sie diese drei Teile ein:</p><div class="cp"><b>Adresse</b><button type="button" data-copy="cpAn" aria-label="Adresse kopieren">Kopieren</button><pre id="cpAn"></pre></div><div class="cp"><b>Betreff</b><button type="button" data-copy="cpBetreff" aria-label="Betreff kopieren">Kopieren</button><pre id="cpBetreff"></pre></div><div class="cp"><b>Nachricht</b><button type="button" data-copy="cpText" aria-label="Nachricht kopieren">Kopieren</button><pre id="cpText"></pre></div></div>
 </form>
 </div></section>
 
@@ -422,10 +425,14 @@ $('f').addEventListener('submit',e=>{e.preventDefault();
  const k=K.find(x=>x.id===sel.value);
  const subj=(k.soon?'Vormerken: ':'Anmeldung: ')+k.titel;
  const body=`Guten Tag Herr Rüedi\n\n${k.soon?'Ich interessiere mich für den Kurs \u00ab'+k.titel+'\u00bb und möchte informiert werden, sobald er startet.':'Ich möchte mich für den Kurs \u00ab'+k.titel+'\u00bb anmelden.'}\n\nName: ${n}\nE-Mail: ${m}\nTelefon: ${$('tel').value.trim()||'–'}\nStart: ${$('start').value}\nKurszeit: ${$('zeit').value}\n\n${$('msg').value.trim()}\n\nFreundliche Grüsse\n${n}`;
- $('txt').textContent=`An: ${EMAIL}\nBetreff: ${subj}\n\n${body}`; $('out').style.display='block';
+ $('cpAn').textContent=EMAIL;$('cpBetreff').textContent=subj;$('cpText').textContent=body;document.querySelectorAll('[data-copy]').forEach(b=>b.textContent='Kopieren'); $('out').style.display='block';
  location.href=`mailto:${EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
 });
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('txt').textContent);$('copy').textContent='Kopiert'}catch{$('copy').textContent='Bitte von Hand markieren'}});
+$('out').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const el=$(b.dataset.copy);let ok=true;
+ try{await navigator.clipboard.writeText(el.textContent)}catch{getSelection().selectAllChildren(el);ok=document.execCommand('copy')}
+ document.querySelectorAll('[data-copy]').forEach(x=>x.textContent='Kopieren');b.textContent=ok?'Kopiert ✓':'Markiert: Ctrl+C drücken'});
+// Kopieren von Hand: nur reiner Text, ohne Farben der Webseite
+$('anmeldung').addEventListener('copy',e=>{if(e.target.closest?.('input,textarea'))return;const t=String(getSelection());if(!t||!e.clipboardData)return;e.clipboardData.setData('text/plain',t);e.preventDefault()});
 }</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body></html>
