@@ -410,7 +410,7 @@ textarea{min-height:110px;resize:vertical}
 </style>
 <section id="anmeldung"><div class="w">
 <div><h2>Anmeldung</h2>
-<p class="intro" style="margin-bottom:18px">Füllen Sie das Formular aus. Es öffnet Ihr E-Mail-Programm mit einer fertigen Nachricht, die Sie nur noch absenden.</p>
+<p class="intro" style="margin-bottom:18px">Füllen Sie das Formular aus und klicken Sie auf «Absenden». Ihre Nachricht kommt direkt bei mir an.</p>
 <p><b>So geht es weiter:</b> Ich melde mich mit dem Starttermin und den Unterlagen für den Technik-Check. Die Anmeldung ist erst verbindlich, wenn der Kurs bestätigt ist.</p>
 <p>Lieber direkt? Schreiben Sie an<br><a href="mailto:kurse@rueedi-it.ch"><b>kurse@rueedi-it.ch</b></a></p></div>
 <form id="f" novalidate>
@@ -421,8 +421,9 @@ textarea{min-height:110px;resize:vertical}
 <label>Wunsch für den Start<select id="start" name="start"><option>So bald wie möglich</option><option>Frühling 2027</option><option>Sommer 2027</option><option>Herbst 2027</option><option>Bitte informieren Sie mich</option></select></label>
 <label class="f">Kurszeit (Schweizer Zeit)<select id="zeit" name="zeit"><option>Abends unter der Woche, 18.00–21.45 Uhr</option><option>Samstagmorgen, 8.30–12.15 Uhr</option><option>Beides möglich</option></select></label>
 <label class="f">Nachricht (freiwillig)<textarea id="msg" name="msg" placeholder="Fragen, Vorkenntnisse, Wunschtag …"></textarea></label>
-<div class="f" style="grid-column:1/-1"><button class="btn" type="submit">E-Mail vorbereiten</button> <span id="err" style="color:#C2410C;margin-left:10px"></span></div>
-<div class="out" id="out" role="status"><b>Ihr E-Mail-Programm sollte sich jetzt öffnen.</b> <p><b>Kein E-Mail-Programm?</b> Öffnen Sie Ihre E-Mail im Browser (z. B. Gmail, GMX oder Bluewin), beginnen Sie eine neue Nachricht und fügen Sie diese drei Teile ein:</p><div class="cp"><b>Adresse</b><button type="button" data-copy="cpAn" aria-label="Adresse kopieren">Kopieren</button><pre id="cpAn"></pre></div><div class="cp"><b>Betreff</b><button type="button" data-copy="cpBetreff" aria-label="Betreff kopieren">Kopieren</button><pre id="cpBetreff"></pre></div><div class="cp"><b>Nachricht</b><button type="button" data-copy="cpText" aria-label="Nachricht kopieren">Kopieren</button><pre id="cpText"></pre></div></div>
+<div class="f" style="grid-column:1/-1"><input type="checkbox" id="bot" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none"><button class="btn" id="send" type="submit">Absenden</button> <span id="err" role="alert" style="color:#C2410C;margin-left:10px"></span><p style="font-size:13.5px;color:var(--mut);margin:10px 0 0">Das Formular läuft über den Dienst Web3Forms. Mehr dazu in der <a href="#datenschutz">Datenschutzerklärung</a>.</p></div>
+<div class="out" id="ok" role="status" tabindex="-1"></div>
+<div class="out" id="out" role="status" tabindex="-1"><b>Das Absenden hat leider nicht geklappt.</b> <p>Bitte schicken Sie mir die Nachricht per E-Mail: <a id="mailfb" href="#"><b>E-Mail-Programm öffnen</b></a>. Oder öffnen Sie Ihre E-Mail im Browser (z. B. Gmail, GMX oder Bluewin), beginnen Sie eine neue Nachricht und fügen Sie diese drei Teile ein:</p><div class="cp"><b>Adresse</b><button type="button" data-copy="cpAn" aria-label="Adresse kopieren">Kopieren</button><pre id="cpAn"></pre></div><div class="cp"><b>Betreff</b><button type="button" data-copy="cpBetreff" aria-label="Betreff kopieren">Kopieren</button><pre id="cpBetreff"></pre></div><div class="cp"><b>Nachricht</b><button type="button" data-copy="cpText" aria-label="Nachricht kopieren">Kopieren</button><pre id="cpText"></pre></div></div>
 </form>
 </div></section>
 
@@ -444,19 +445,21 @@ textarea{min-height:110px;resize:vertical}
 <div id="datenschutz"><h2>Datenschutzerklärung</h2>
 <p>Diese Erklärung richtet sich nach dem Schweizer Datenschutzgesetz (DSG). Verantwortlich ist Jürg Rüedi, Adresse siehe Impressum.</p>
 <h3>Welche Daten ich bearbeite</h3>
-<p>Diese Webseite setzt keine Cookies, verwendet keine Statistik- oder Werbedienste und lädt keine Inhalte von anderen Anbietern. Eine Ausnahme ist der Domain-Check (siehe unten). Das Anmeldeformular speichert nichts und schickt nichts ab: Es öffnet nur Ihr E-Mail-Programm mit einem vorbereiteten Text. Erst wenn Sie diese E-Mail selbst absenden, erhalte ich Ihren Namen, Ihre E-Mail-Adresse und die Angaben, die Sie mir schreiben.</p>
+<p>Diese Webseite setzt keine Cookies, verwendet keine Statistik- oder Werbedienste und lädt keine Inhalte von anderen Anbietern. Ausnahmen sind der Domain-Check und das Absenden des Anmeldeformulars (siehe unten). Wenn Sie mir schreiben, erhalte ich Ihren Namen, Ihre E-Mail-Adresse und die weiteren Angaben, die Sie machen.</p>
+<h3>Anmeldeformular</h3>
+<p>Das Formular wird über den Dienst Web3Forms (web3forms.com) verschickt. Der Anbieter ist nach eigenen Angaben in Indien tätig. Erst wenn Sie auf «Absenden» klicken, gehen Ihre Angaben an diesen Dienst, zusammen mit technischen Daten wie IP-Adresse, Browser und Zeitpunkt. Der Dienst leitet sie per E-Mail an mich weiter und prüft sie auf Spam. Er setzt dafür weitere Anbieter ein, zum Beispiel Amazon Web Services, Cloudflare und Hetzner. Ihre Angaben können deshalb in Indien und in anderen Ländern ausserhalb der Schweiz bearbeitet werden. Dort bleiben sie höchstens drei Jahre gespeichert. Möchten Sie das nicht, schreiben Sie mir direkt eine E-Mail an <a href="mailto:kurse@rueedi-it.ch">kurse@rueedi-it.ch</a>. Mehr dazu: <a href="https://web3forms.com/privacy" rel="noopener">Datenschutz von Web3Forms</a> (Englisch).</p>
 <h3>Gratis-Werkzeuge</h3>
 <p>Der Passwort-Check läuft nur in Ihrem Browser. Das eingegebene Passwort wird nicht übermittelt und nicht gespeichert.</p>
 <p>Beim Domain-Check fragt Ihr Browser die öffentlichen DNS-Einträge der eingegebenen Domain direkt beim DNS-Dienst von Cloudflare ab (Cloudflare, Inc., USA), falls dieser nicht erreichbar ist bei Google (Google LLC, USA). Diese Anbieter erhalten dabei Ihre IP-Adresse und die geprüfte Domain. Die Abfrage startet erst, wenn Sie auf «Jetzt prüfen» klicken. Ich selbst erhalte und speichere keine dieser Angaben.</p>
 <h3>Wozu</h3>
-<p>Ich verwende Ihre Angaben nur, um Ihre Anfrage zu beantworten, den Kurs zu organisieren und abzurechnen. Ich gebe sie nicht an Dritte weiter und verkaufe sie nicht.</p>
+<p>Ich verwende Ihre Angaben nur, um Ihre Anfrage zu beantworten, den Kurs zu organisieren und abzurechnen. Ich verkaufe sie nicht und gebe sie nur an die Anbieter weiter, die in dieser Erklärung stehen und die für Formular und E-Mail nötig sind.</p>
 <h3>Hosting und E-Mail</h3>
 <p>Beim Aufruf der Seite speichert der Hosting-Anbieter technisch nötige Angaben wie IP-Adresse, Zeitpunkt und Browser in Protokolldateien. Der Hosting-Anbieter kann diese Daten auch ausserhalb der Schweiz bearbeiten. Meine E-Mails laufen über Infomaniak, einen Anbieter in der Schweiz. Ich selbst bin in Brasilien tätig und rufe meine E-Mails von dort ab. Ihre Angaben werden deshalb auch ausserhalb der Schweiz bearbeitet.</p>
 <h3>Wie lange</h3>
 <p>Ich bewahre Ihre Angaben so lange auf, wie es für den Kurs nötig ist, und Buchhaltungsunterlagen so lange, wie es das Gesetz verlangt. Danach lösche ich sie.</p>
 <h3>Ihre Rechte</h3>
 <p>Sie können jederzeit Auskunft über Ihre Daten verlangen und sie berichtigen oder löschen lassen. Schreiben Sie mir dazu an <a href="mailto:info@rueedi-it.ch">info@rueedi-it.ch</a>.</p>
-<p style="color:var(--mut);font-size:13.5px">Stand: Dezember 2026</p></div>
+<p style="color:var(--mut);font-size:13.5px">Stand: Januar 2027</p></div>
 </div></section>
 
 <style>
@@ -482,15 +485,25 @@ sel.innerHTML=[...K,...PK].map(k=>`<option value="${k.id}">${esc(k.titel)}</opti
 document.getElementById('prices').innerHTML=Object.keys(C).map(c=>K.filter(k=>k.kat===c).map(k=>`<tr><td><b>${esc(k.titel)}</b></td><td>${esc(k.form.replace('Online, ',''))}</td><td>${k.lek}</td><td>${esc(k.preis)}</td></tr>`).join('')).join('');
 drawTabs();drawCards();
 const $=i=>document.getElementById(i);
-$('f').addEventListener('submit',e=>{e.preventDefault();
+let busy=false;
+$('f').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;$('ok').style.display=$('out').style.display='none';
  const n=$('name').value.trim(), m=$('mail').value.trim();
  if(!n||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){$('err').textContent='Bitte Name und eine gültige E-Mail-Adresse angeben.';return}
  $('err').textContent='';
  const k=[...K,...PK].find(x=>x.id===sel.value);
  const subj=(k.soon?'Vormerken: ':'Anmeldung: ')+k.titel;
  const body=`Guten Tag Herr Rüedi\n\n${k.soon?'Ich interessiere mich für den Kurs \u00ab'+k.titel+'\u00bb und möchte informiert werden, sobald er startet.':'Ich möchte mich für '+(k.paket?'das Paket':'den Kurs')+' \u00ab'+k.titel+'\u00bb anmelden.'}\n\nName: ${n}\nE-Mail: ${m}\nTelefon: ${$('tel').value.trim()||'–'}\nStart: ${$('start').value}\nKurszeit: ${$('zeit').value}\n\n${$('msg').value.trim()}\n\nFreundliche Grüsse\n${n}`;
- $('cpAn').textContent=EMAIL;$('cpBetreff').textContent=subj;$('cpText').textContent=body;document.querySelectorAll('[data-copy]').forEach(b=>b.textContent='Kopieren'); $('out').style.display='block';
- location.href=`mailto:${EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+ $('cpAn').textContent=EMAIL;$('cpBetreff').textContent=subj;$('cpText').textContent=body;document.querySelectorAll('[data-copy]').forEach(b=>b.textContent='Kopieren');
+ $('mailfb').href=`mailto:${EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+ const d={access_key:'656970cc-f501-4398-bd26-e5f508596971',subject:subj,from_name:'Webseite rueedi-it.ch',name:n,email:m,replyto:m,message:body};
+ if($('bot').checked)d.botcheck=true;
+ const btn=$('send'),ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);let ok=false;
+ busy=true;btn.disabled=true;btn.textContent='Wird gesendet …';
+ try{const a=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d),signal:ac.signal});ok=a.ok&&(await a.json()).success===true}catch{}
+ clearTimeout(to);busy=false;btn.disabled=false;btn.textContent='Absenden';
+ const box=$(ok?'ok':'out');
+ if(ok){box.innerHTML=`<b>Danke, Ihre Nachricht ist abgeschickt.</b> <p>Ich melde mich per E-Mail an <b>${esc(m)}</b>. Haben Sie nach drei Tagen nichts gehört, schauen Sie bitte im Spam-Ordner nach oder schreiben Sie an <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`;$('msg').value=''}
+ box.style.display='block';box.focus({preventScroll:true});box.scrollIntoView({block:'nearest'});
 });
 $('out').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const el=$(b.dataset.copy);let ok=true;
  try{await navigator.clipboard.writeText(el.textContent)}catch{getSelection().selectAllChildren(el);ok=document.execCommand('copy')}
